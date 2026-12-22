@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 export const config = { path: "/api/*" };
 
 const MAX_BYTES = 5 * 1024 * 1024; // single request limit (Netlify Functions allow ~6 MB)
-const MAX_CHUNKS = 12;             // larger files are uploaded in pieces of up to 4.5 MB
+const MAX_CHUNKS = 16;             // larger files are uploaded in pieces of up to 4.5 MB
 const MAX_PART = 4.5 * 1024 * 1024;
 const UUID = /^[0-9a-f-]{36}$/;
 const COOKIE = "nv_session";

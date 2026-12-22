@@ -41,16 +41,16 @@ h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 .side nav button:hover{background:var(--cream)}
 .side nav button.on{border-left-color:var(--orange);background:var(--cream);font-weight:600}
 .side nav .n{margin-left:auto;font-size:.8rem;color:var(--muted);font-weight:400}
-.content{flex:1;padding:1.4rem 1.8rem;min-width:0;max-width:1100px}
+.content{flex:1;padding:1.4rem 1.8rem;min-width:0;max-width:1320px}
 
 /* register */
 .group{margin-bottom:2rem}
 .group h2{margin:0 0 .5rem;font-size:1.35rem;display:flex;align-items:baseline;gap:.7rem;border-bottom:2px solid var(--orange);padding-bottom:.35rem}
 .group h2 small{font:400 .85rem system-ui,sans-serif;color:var(--muted)}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);table-layout:fixed}
-th:nth-child(1){width:24%}th:nth-child(2){width:19%}th:nth-child(3){width:19%}th:nth-child(4){width:15%}th:nth-child(5){width:23%}
+th:nth-child(1){width:32%}th:nth-child(2){width:19%}th:nth-child(3){width:16%}th:nth-child(4){width:12%}th:nth-child(5){width:21%;min-width:21rem}
 th{font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.7rem .8rem;background:var(--cream);border-bottom:1px solid var(--line)}
-td{padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:.75rem .8rem;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
 tr:last-child td{border-bottom:0}
 td.name{font-weight:600}
 td.name .note{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
@@ -58,7 +58,7 @@ td.idn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;letter
 .dash{color:#c3b8aa}
 .date .dl{display:block;font-size:.75rem;color:var(--muted)}
 .date.warn{color:var(--amber);font-weight:600}.date.bad{color:var(--red);font-weight:600}
-td.act{white-space:nowrap;text-align:right}
+td.act{white-space:nowrap;text-align:right;overflow-wrap:normal}
 td.act .btn{padding:.3rem .7rem;font-size:.85rem}
 td.act .t{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;padding:.3rem .4rem}
 td.act .t:hover{color:var(--orange);text-decoration:underline}

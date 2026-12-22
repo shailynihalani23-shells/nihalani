@@ -77,7 +77,7 @@ async function demoApi(path, opts) {
 }
 
 /* ---------- large-file support: upload and download in pieces ---------- */
-const PART = 4 * 1024 * 1024, SINGLE_MAX = 4 * 1024 * 1024, TOTAL_MAX = 40 * 1024 * 1024;
+const PART = 3 * 1024 * 1024, SINGLE_MAX = 3 * 1024 * 1024, TOTAL_MAX = 40 * 1024 * 1024;
 async function uploadDoc(file, meta) {
   if (file.size > TOTAL_MAX) throw new Error("File is larger than 40 MB.");
   const type = file.type || guessType(file.name);
@@ -90,11 +90,15 @@ async function uploadDoc(file, meta) {
     const piece = file.slice(i * PART, (i + 1) * PART);
     for (let attempt = 1; ; attempt++) {
       try { await api(`/docs/chunk?id=${id}&i=${i}`, { method: "POST", body: piece, headers: { "content-type": "application/octet-stream" } }); break; }
-      catch (e) { if (attempt >= 3) throw e; await new Promise((r) => setTimeout(r, 800 * attempt)); }
+      catch (e) { if (attempt >= 5) throw e; await new Promise((r) => setTimeout(r, 1000 * attempt)); }
     }
   }
-  return api("/docs/finish", { method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ...meta, id, chunks: n, size: file.size, filename: file.name, type }) });
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await api("/docs/finish", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...meta, id, chunks: n, size: file.size, filename: file.name, type }) });
+    } catch (e) { if (attempt >= 3) throw e; await new Promise((r) => setTimeout(r, 800 * attempt)); }
+  }
 }
 function guessType(name) {
   const e = name.split(".").pop().toLowerCase();
