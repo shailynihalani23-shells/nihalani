@@ -208,12 +208,23 @@ function row(d) {
     el("td", { "data-l": "Member" }, d.member || dash()),
     el("td", { class: "date" + cls, "data-l": "Date" }, d.date ? [el("span", { class: "dl" }, DATE_LABEL[d.dateType] || "Date"), fmtDate(d.date)] : dash()),
     el("td", { class: "act" },
-      el("button", { class: "btn primary", onclick: () => view(d) }, "View"), " ",
+      ib("View", ICON.view, { onclick: () => view(d), class: "ib primary" }), 
       d.chunks
-        ? el("button", { class: "btn quiet", onclick: () => saveFile(d) }, "Download")
-        : el("a", { class: "btn quiet", href: fileUrl(d, true), download: d.filename }, "Download"), " ",
-      el("button", { class: "t", onclick: () => openForm(d) }, "Edit"),
-      el("button", { class: "t", onclick: () => remove(d) }, "Delete")));
+        ? ib("Download", ICON.down, { onclick: () => saveFile(d), class: "ib" })
+        : ib("Download", ICON.down, { href: fileUrl(d, true), download: d.filename, class: "ib" }, "a"),
+      ib("Edit", ICON.edit, { onclick: () => openForm(d), class: "ib" }),
+      ib("Delete", ICON.del, { onclick: () => remove(d), class: "ib danger" })));
+}
+const ICON = {
+  view: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  down: '<path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/>',
+  edit: '<path d="M4 20h4L19 9a2.1 2.1 0 00-3-3L5 17v3zM14 7l3 3"/>',
+  del: '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>',
+};
+function ib(label, path, props, tag = "button") {
+  const n = el(tag, { ...props, title: label, "aria-label": label });
+  n.innerHTML = `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  return n;
 }
 
 /* ---------- view ---------- */

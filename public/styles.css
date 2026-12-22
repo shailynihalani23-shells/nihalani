@@ -48,7 +48,7 @@ h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 .group h2{margin:0 0 .5rem;font-size:1.35rem;display:flex;align-items:baseline;gap:.7rem;border-bottom:2px solid var(--orange);padding-bottom:.35rem}
 .group h2 small{font:400 .85rem system-ui,sans-serif;color:var(--muted)}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);table-layout:fixed}
-th:nth-child(1){width:32%}th:nth-child(2){width:19%}th:nth-child(3){width:16%}th:nth-child(4){width:12%}th:nth-child(5){width:21%;min-width:21rem}
+th:nth-child(1){width:31%}th:nth-child(2){width:18%}th:nth-child(3){width:15%}th:nth-child(4){width:17%}th:nth-child(5){width:20%;min-width:14.5rem}
 th{font:600 .7rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.7rem .8rem;background:var(--cream);border-bottom:1px solid var(--line)}
 td{padding:.75rem .8rem;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
 tr:last-child td{border-bottom:0}
@@ -151,3 +151,20 @@ dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:.
 .login-card .tag{position:relative;padding-top:.7rem;margin-top:.4rem}
 .login-card .tag::before{content:"";position:absolute;top:0;left:50%;width:38px;height:2px;margin-left:-19px;background:var(--orange);opacity:.7}
 .brand{font-size:1.6rem}
+
+/* icon actions */
+td.act{text-align:right;white-space:nowrap}
+td.act .ib{margin-left:.3rem}
+td.act{padding-left:.4rem;padding-right:.6rem}
+.ib{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.ib:hover{border-color:var(--orange);color:var(--orange)}
+.ib.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.ib.primary:hover{background:var(--orange-dk);color:#fff}
+.ib.danger:hover{border-color:#a32c1c;color:#a32c1c}
+@media (max-width:820px){
+  td.name{display:block}
+  td.name .note{margin-top:.25rem;line-height:1.4}
+  td.act{display:flex;justify-content:flex-start;gap:.6rem;padding:.7rem 1rem .1rem}
+  td.act .ib{width:46px;height:44px;flex:0 0 auto;margin-left:0}
+  td.act .ib svg{width:21px;height:21px}
+}
