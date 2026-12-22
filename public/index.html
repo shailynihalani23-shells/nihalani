@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nihalani's">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Nihalani's</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="login" class="login hidden">
+    <form id="loginForm" class="login-card">
+      <img src="/mark.svg" alt="" class="login-mark">
+      <h1>Nihalani's</h1>
+      <p class="tag">Family documents</p>
+      <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Unlock</button>
+      <p id="loginErr" class="err"></p>
+    </form>
+  </main>
+
+  <div id="app" class="app hidden">
+    <header class="top">
+      <button id="menuBtn" class="menu-btn" aria-label="Menu">Menu</button>
+      <img src="/mark.svg" alt="" class="brand-mark">
+      <span class="brand">Nihalani's</span>
+      <input id="search" class="search" type="search" placeholder="Search by name, ID number or member">
+      <button id="addBtn" class="btn primary">Add document</button>
+      <button id="bulkBtn" class="btn quiet">Bulk import</button>
+      <button id="logoutBtn" class="btn quiet">Lock</button>
+    </header>
+
+    <div class="layout">
+      <aside id="side" class="side">
+        <h2>Categories</h2>
+        <nav id="cats"></nav>
+        <h2>Member <button id="manageBtn" class="link-btn">Manage</button></h2>
+        <nav id="members"></nav>
+      </aside>
+
+      <section class="content">
+        <div id="banner"></div>
+        <div id="register"></div>
+        <p id="empty" class="empty hidden">No documents found.</p>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="docDialog">
+    <form id="docForm" method="dialog">
+      <h3 id="docDialogTitle">Add document</h3>
+      <label id="fileRow">File (PDF or image, up to 40 MB)
+        <input id="f_file" type="file" accept=".pdf,image/*,.doc,.docx,.xls,.xlsx">
+      </label>
+      <label>Document name <input id="f_title" required maxlength="120" placeholder="e.g. Aadhaar Card"></label>
+      <label>Identification number <input id="f_id" maxlength="80" placeholder="e.g. Aadhaar, PAN, policy or registration number"></label>
+      <div class="two">
+        <label>Category <select id="f_cat"></select></label>
+        <label>Member <select id="f_member"></select></label>
+      </div>
+      <div class="two">
+        <label>Date type <select id="f_dtype">
+          <option value="valid">Valid till</option>
+          <option value="renewal">Renewal due</option>
+          <option value="issued">Issued on</option>
+        </select></label>
+        <label>Date <input id="f_date" type="date"></label>
+      </div>
+      <label>Notes <textarea id="f_notes" maxlength="500" rows="2" placeholder="Optional"></textarea></label>
+      <p id="formErr" class="err"></p>
+      <div class="row-end">
+        <button type="button" class="btn quiet" data-close>Cancel</button>
+        <button id="saveBtn" type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewDialog" class="wide">
+    <div class="view-head">
+      <h3 id="viewTitle"></h3>
+      <div>
+        <a id="viewDownload" class="btn primary" href="#">Download</a>
+        <button class="btn quiet" data-close>Close</button>
+      </div>
+    </div>
+    <div id="viewBody" class="view-body"></div>
+  </dialog>
+
+  <dialog id="bulkDialog">
+    <form id="bulkForm" method="dialog">
+      <h3>Bulk import</h3>
+      <label>Manifest file (manifest.json)
+        <input id="bulkManifest" type="file" accept=".json,application/json">
+      </label>
+      <label>Documents (select all the files in the upload folder)
+        <input id="bulkFiles" type="file" multiple>
+      </label>
+      <ul id="bulkLog" class="bulk-log"></ul>
+      <p id="bulkErr" class="err"></p>
+      <div class="row-end">
+        <button type="button" class="btn quiet" data-close>Close</button>
+        <button id="bulkStart" type="submit" class="btn primary">Start import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="memDialog">
+    <h3>Family members</h3>
+    <ul id="memList" class="mem-list"></ul>
+    <form id="memForm" class="inline">
+      <input id="memName" placeholder="Full name" maxlength="60" required>
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    <div class="row-end"><button class="btn quiet" data-close>Done</button></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

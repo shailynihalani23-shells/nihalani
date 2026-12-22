@@ -1,0 +1,13 @@
+node_modules/
+.netlify/
+.env
+.DS_Store
+# never commit actual documents
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.docx
+*.xlsx
+!public/**/*.png
