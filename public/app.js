@@ -189,11 +189,8 @@ function render() {
   $("register").replaceChildren(...blocks);
   $("empty").classList.toggle("hidden", blocks.length > 0);
 
-  const soon = state.docs.filter((d) => watches(d) && daysLeft(d.date) <= 45).sort((a, b) => a.date.localeCompare(b.date));
   $("banner").replaceChildren(
-    ...(state.open && !demo ? [el("div", { class: "alert" }, "No password is set. Anyone with this link can view, download and delete these documents. Set APP_PASSWORD in Netlify to protect them.")] : []),
-    ...(soon.length ? [el("div", { class: "alert" }, "Needs attention: ",
-    soon.map((d, i) => `${i ? "; " : ""}${d.title}${d.member ? " (" + d.member.split(" ")[0] + ")" : ""} – ${daysLeft(d.date) < 0 ? "expired" : daysLeft(d.date) + " days left"}`).join(""))] : []));
+    ...(state.open && !demo ? [el("div", { class: "alert" }, "No password is set. Anyone with this link can view, download and delete these documents. Set APP_PASSWORD in Netlify to protect them.")] : []));
 }
 function pick(key, val) { state[key] = val; $("side").classList.remove("open"); render(); }
 
