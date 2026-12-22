@@ -141,11 +141,11 @@ dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:.
 .bulk-log li{padding:3px 0;border-bottom:1px solid rgba(0,0,0,.05)}
 .bulk-log .ok{color:#2f6b3a}.bulk-log .bad{color:#a32c1c}.bulk-log .skip{color:#8a7f73}
 
-/* wordmark: solid dark, elegant italic serif */
+/* wordmark: solid orange-red, elegant italic serif */
 .login-card h1,.brand{
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   font-style:italic;font-weight:600;letter-spacing:.01em;
-  color:var(--ink);-webkit-text-fill-color:var(--ink);background:none;
+  color:#C2410C;-webkit-text-fill-color:#C2410C;background:none;
 }
 .login-card h1{font-size:2.5rem;line-height:1.1;margin:.6rem 0 .1rem}
 .login-card .tag{position:relative;padding-top:.7rem;margin-top:.4rem}
