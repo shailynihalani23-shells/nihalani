@@ -192,7 +192,7 @@ function render() {
   $("banner").replaceChildren(
     ...(state.open && !demo ? [el("div", { class: "alert" }, "No password is set. Anyone with this link can view, download and delete these documents. Set APP_PASSWORD in Netlify to protect them.")] : []));
 }
-function pick(key, val) { state[key] = val; $("side").classList.remove("open"); render(); }
+function pick(key, val) { state[key] = val; $("side").classList.remove("open"); $("scrim").classList.remove("on"); render(); }
 
 function table(rows) {
   return el("table", {},
@@ -334,6 +334,9 @@ $("memForm").addEventListener("submit", async (e) => {
 
 /* ---------- misc ---------- */
 $("search").addEventListener("input", (e) => { state.q = e.target.value; render(); });
-$("menuBtn").addEventListener("click", () => $("side").classList.toggle("open"));
+const closeSide = () => { $("side").classList.remove("open"); $("scrim").classList.remove("on"); };
+$("menuBtn").addEventListener("click", () => { const o = $("side").classList.toggle("open"); $("scrim").classList.toggle("on", o); });
+$("scrim").addEventListener("click", closeSide);
+$("bulkBtn2").addEventListener("click", () => { closeSide(); $("bulkBtn").click(); });
 document.addEventListener("click", (e) => { if (e.target.matches("[data-close]")) e.target.closest("dialog").close(); });
 boot();

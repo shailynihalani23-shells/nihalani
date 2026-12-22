@@ -88,25 +88,52 @@ dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:.
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* mobile */
+.scrim,.side-actions{display:none}
 @media (max-width:820px){
-  .menu-btn{display:block}
-  .brand{display:none}
-  .search{max-width:none}
-  #addBtn{padding:.5rem .7rem}
-  .side{position:fixed;inset:56px auto 0 0;z-index:6;transform:translateX(-100%);transition:.2s;box-shadow:4px 0 24px #0003;overflow-y:auto}
+  html{-webkit-text-size-adjust:100%}
+  .top{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:"menu brand brand add lock" "search search search search search";gap:.55rem .45rem;padding:.6rem .7rem .7rem;padding-top:max(.6rem,env(safe-area-inset-top));align-items:center}
+  .menu-btn{display:grid;place-items:center;grid-area:menu;width:40px;height:40px;padding:0}
+  .brand-mark{display:none}
+  .brand{display:block;grid-area:brand;font-size:1.25rem;min-width:0;white-space:nowrap}
+  #addBtn{grid-area:add;padding:.55rem .6rem;font-size:.82rem;white-space:nowrap}
+  #logoutBtn{grid-area:lock;padding:.55rem .6rem;font-size:.82rem}
+  #bulkBtn{display:none}
+  .search{grid-area:search;max-width:none;margin:0;width:100%;padding:.7rem .9rem;font-size:16px;border-radius:8px}
+  .layout{display:block;min-height:0}
+  .side{position:fixed;top:0;bottom:0;left:0;width:min(300px,84vw);z-index:30;transform:translateX(-102%);transition:transform .22s;box-shadow:6px 0 28px #0003;overflow-y:auto;padding-top:max(1.2rem,env(safe-area-inset-top));padding-bottom:max(1.2rem,env(safe-area-inset-bottom))}
   .side.open{transform:none}
-  .content{padding:1rem}
-  table,tbody,tr,td{display:block}
+  .side nav button{padding:.75rem .7rem;font-size:1rem}
+  .side-actions{display:block;margin-top:1.4rem;padding:0 .6rem}
+  .side-actions .btn{width:100%;padding:.7rem}
+  .scrim{display:block;position:fixed;inset:0;background:#2b211866;z-index:25;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .content{padding:1rem .9rem 2.5rem;max-width:none}
+  .group{margin-bottom:1.5rem}
+  .group h2{font-size:1.2rem}
+  table,tbody,tr,td{display:block;width:100%}
   thead{display:none}
   table{border:0;background:none}
-  tr{background:#fff;border:1px solid var(--line);margin-bottom:.7rem;padding:.4rem 0;border-radius:8px}
-  td{border:0;padding:.3rem .9rem;display:flex;gap:.8rem}
-  td::before{content:attr(data-l);flex:0 0 5.5rem;font:600 .68rem/1.9 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  tr{background:#fff;border:1px solid var(--line);margin-bottom:.75rem;padding:.55rem 0 .7rem;border-radius:10px;box-shadow:0 1px 2px #2b21180d}
+  td{border:0;padding:.25rem 1rem;display:flex;gap:.8rem;align-items:baseline}
+  td::before{content:attr(data-l);flex:0 0 5.2rem;font:600 .66rem/1.9 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   td.name::before{content:none}
-  td.name{font-size:1.05rem}
-  td.act{justify-content:flex-start;flex-wrap:wrap;padding-top:.6rem}
+  td.name{font-size:1.08rem;padding-top:.35rem;padding-bottom:.4rem}
+  td.act{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.75rem 1rem .2rem;min-width:0}
   td.act::before{content:none}
+  td.act .btn{padding:.7rem .5rem;font-size:.95rem;text-align:center}
+  td.act .t{padding:.55rem .3rem;font-size:.9rem;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+  th:nth-child(5){min-width:0}
   .two{grid-template-columns:1fr}
+  /* dialogs become bottom sheets */
+  dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;padding:1.2rem 1.1rem max(1.2rem,env(safe-area-inset-bottom))}
+  dialog input,dialog select,dialog textarea{font-size:16px;padding:.7rem}
+  dialog.wide{width:100vw;height:94vh;max-height:94vh;border-radius:16px 16px 0 0;padding:0}
+  .view-head{padding:.7rem .9rem}
+  .view-head h3{font-size:1.05rem;flex:1 1 100%}
+  .view-head div{width:100%}
+  .view-head div .btn{flex:1;text-align:center;padding:.65rem}
+  .row-end .btn{padding:.7rem 1.1rem}
+  .toast{bottom:max(1.4rem,env(safe-area-inset-bottom))}
 }
 
 /* bulk import */
@@ -114,12 +141,11 @@ dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:.
 .bulk-log li{padding:3px 0;border-bottom:1px solid rgba(0,0,0,.05)}
 .bulk-log .ok{color:#2f6b3a}.bulk-log .bad{color:#a32c1c}.bulk-log .skip{color:#8a7f73}
 
-/* wordmark: warm orange gradient in an elegant italic serif */
+/* wordmark: solid dark, elegant italic serif */
 .login-card h1,.brand{
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   font-style:italic;font-weight:600;letter-spacing:.01em;
-  background:linear-gradient(100deg,#9E3508 0%,#E4600F 52%,#F29A4A 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  color:var(--ink);-webkit-text-fill-color:var(--ink);background:none;
 }
 .login-card h1{font-size:2.5rem;line-height:1.1;margin:.6rem 0 .1rem}
 .login-card .tag{position:relative;padding-top:.7rem;margin-top:.4rem}

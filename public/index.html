@@ -29,7 +29,7 @@
 
   <div id="app" class="app hidden">
     <header class="top">
-      <button id="menuBtn" class="menu-btn" aria-label="Menu">Menu</button>
+      <button id="menuBtn" class="menu-btn" aria-label="Open categories"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <img src="/mark.svg" alt="" class="brand-mark">
       <span class="brand">Nihalani's</span>
       <input id="search" class="search" type="search" placeholder="Search by name, ID number or member">
@@ -44,7 +44,9 @@
         <nav id="cats"></nav>
         <h2>Member <button id="manageBtn" class="link-btn">Manage</button></h2>
         <nav id="members"></nav>
+        <div class="side-actions"><button id="bulkBtn2" class="btn quiet">Bulk import</button></div>
       </aside>
+      <div id="scrim" class="scrim"></div>
 
       <section class="content">
         <div id="banner"></div>
